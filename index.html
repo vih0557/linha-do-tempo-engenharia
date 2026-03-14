@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Linha do Tempo de Engenharia de Software</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:            #ffc0cb;           /* Rosa pastel suave */
+      --card-bg:       #ffffff;
+      --text-main:     #2d2d2d;
+      --text-soft:     #5c5c5c;
+      --text-accent:   #e07a9a;           /* Rosa pastel escuro para tags */
+      --shadow:        0 20px 50px -15px rgba(0,0,0,0.12);
+      
+      /* Cores das barras por seção */
+      --cascata:       #81d4fa;           /* Azul pastel */
+      --agil:          #a5d6a7;           /* Verde menta pastel */
+      --devops:        #d7c0ff;           /* Lavanda pastel */
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 80px;
+      color: var(--text-main);
+    }
+
+    h1.main-title {
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 32px;
+      letter-spacing: -0.02em;
+      text-align: center;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .tags-row {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 920px;
+      margin-bottom: 32px;
+    }
+
+    .tag {
+      background: white;
+      color: var(--text-accent);
+      font-weight: 500;
+      font-size: 1.15rem;
+      padding: 10px 28px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+
+    .counter-tag {
+      background: white;
+      color: #888;
+      font-weight: 400;
+      font-size: 1.05rem;
+      padding: 10px 24px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    }
+
+    .card-wrapper {
+      position: relative;
+      width:  min(920px, 94vw);
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 60px 64px;
+      width: 100%;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+    }
+
+    .content-layout {
+      display: flex;
+      align-items: stretch;
+      gap: 40px;
+      width: 100%;
+    }
+
+    .color-bar {
+      width: 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: background 0.6s ease;
+    }
+
+    .text-area {
+      flex: 1;
+    }
+
+    .slide-type {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .slide-text {
+      font-size: 1.38rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+      max-width: 780px;
+    }
+
+    /* Navegação lateral */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 64px;
+      height: 64px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 2rem;
+      color: #777;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: all 0.35s ease;
+      z-index: 10;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-50%) scale(1.12);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+      color: var(--text-accent);
+    }
+
+    .nav-btn.left  { left: -32px; }
+    .nav-btn.right { right: -32px; }
+
+    @media (max-width: 860px) {
+      .card { padding: 48px 40px; }
+      .content-layout { flex-direction: column; align-items: center; gap: 32px; }
+      .color-bar { width: 100%; height: 10px; }
+      .nav-btn { width: 56px; height: 56px; font-size: 1.8rem; }
+      .nav-btn.left  { left: -28px; }
+      .nav-btn.right { right: -28px; }
+    }
+
+    @media (max-width: 640px) {
+      h1.main-title { font-size: 2.2rem; }
+      .tags-row { flex-direction: column; gap: 16px; align-items: center; }
+      .card { padding: 40px 28px; border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="main-title">Linha do Tempo de Engenharia de Software</h1>
+
+  <div class="tags-row">
+    <div class="tag" id="topicTag">Modelo Cascata</div>
+    <div class="counter-tag" id="counterTag">1/12 · Ano/Período</div>
+  </div>
+
+  <div class="card-wrapper">
+    <div class="card">
+      <div class="content-layout">
+        <div class="color-bar" id="colorBar"></div>
+        <div class="text-area">
+          <div class="slide-type" id="slideType">Ano/Período</div>
+          <div class="slide-text" id="slideText">
+            1970 — Formalizado por Winston Royce, adaptando conceitos da engenharia civil para o software.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-btn left" id="btnPrev">←</button>
+    <button class="nav-btn right" id="btnNext">→</button>
+  </div>
+
+  <script>
+    const slides = [
+      // SEÇÃO 1: MODELO CASCATA (Barra Azul)
+      { topic: "Modelo Cascata",    color: "var(--cascata)", type: "Ano/Período",     text: "1970 — Formalizado por Winston Royce. Este marco adaptou os conceitos rígidos da engenharia civil e mecânica para o desenvolvimento de software, estabelecendo a primeira estrutura lógica de produção em larga escala." },
+      { topic: "Modelo Cascata",    color: "var(--cascata)", type: "Marco Histórico", text: "Formalização do Ciclo de Vida Sequencial. O desenvolvimento foi dividido em etapas rígidas: Requisitos, Design, Implementação, Testes e Manutenção. Uma fase só poderia iniciar após a conclusão total da anterior." },
+      { topic: "Modelo Cascata",    color: "var(--cascata)", type: "Contexto",        text: "Surgiu pela necessidade crítica de organizar projetos que se tornavam complexos demais para o antigo método de 'tentativa e erro'. Era preciso garantir previsibilidade, documentação extensiva e controle gerencial sobre prazos e custos." },
+      { topic: "Modelo Cascata",    color: "var(--cascata)", type: "Desafio Real",    text: "Ajudou a trazer ordem, mas trouxe a 'Crise do Software' pela sua rigidez. Como o software só era testado no final, erros de requisitos descobertos tarde demais custavam fortunas para corrigir, tornando o modelo inflexível para mudanças." },
+
+      // SEÇÃO 2: MANIFESTO ÁGIL (Barra Verde)
+      { topic: "Manifesto Ágil",    color: "var(--agil)",    type: "Ano/Período",     text: "2001 — Publicação oficial do Manifesto Ágil em Utah. Dezessete especialistas sintetizaram práticas que já ganhavam força, como XP (Extreme Programming) e Scrum, em resposta ao fracasso dos modelos pesados." },
+      { topic: "Manifesto Ágil",    color: "var(--agil)",    type: "Marco Histórico", text: "Criação de 4 Valores e 12 Princípios fundamentais. O foco mudou radicalmente: prioriza-se indivíduos e interações mais do que processos; software funcional mais do que documentação abrangente; e colaboração com o cliente." },
+      { topic: "Manifesto Ágil",    color: "var(--agil)",    type: "Contexto",        text: "A velocidade da internet e do mercado exigia respostas rápidas. O modelo tradicional era lento e entregava softwares que já nasciam obsoletos. O Ágil surgiu para permitir entregas incrementais e feedbacks constantes." },
+      { topic: "Manifesto Ágil",    color: "var(--agil)",    type: "Desafio Real",    text: "Resolveu a falta de adaptabilidade, mas trouxe novos desafios culturais. Exige uma mudança de mentalidade (mindset) em toda a organização, além de demandar uma colaboração muito mais próxima e intensa com o cliente final." },
+
+      // SEÇÃO 3: DEVOPS E CI/CD (Barra Lavanda)
+      { topic: "DevOps e CI/CD",    color: "var(--devops)",  type: "Ano/Período",     text: "2010 em diante — Popularização do movimento DevOps. O termo consolidou a união entre as áreas de Desenvolvimento (Dev) e Operações (Ops), impulsionado pela computação em nuvem e a necessidade de escala." },
+      { topic: "DevOps e CI/CD",    color: "var(--devops)",  type: "Marco Histórico", text: "Cultura de Automação e Integração Contínua (CI/CD). Introduziu o uso de pipelines automáticos que testam, integram e publicam o código instantaneamente, garantindo que o software esteja sempre em estado de entrega." },
+      { topic: "DevOps e CI/CD",    color: "var(--devops)",  type: "Contexto",        text: "Existia um 'muro de confusão' onde desenvolvedores queriam agilidade e operações queriam estabilidade. O DevOps surgiu para quebrar esses silos, permitindo que a velocidade do código acompanhasse a infraestrutura." },
+      { topic: "DevOps e CI/CD",    color: "var(--devops)",  type: "Desafio Real",    text: "Resolve o gargalo do deploy manual e o erro humano. O maior desafio é a automação total dos testes e a garantia de segurança (DevSecOps), permitindo que empresas façam centenas de atualizações diárias com segurança total." }
+    ];
+
+    let current = 0;
+
+    const els = {
+      topicTag:  document.getElementById("topicTag"),
+      counterTag:document.getElementById("counterTag"),
+      colorBar:  document.getElementById("colorBar"),
+      slideType: document.getElementById("slideType"),
+      slideText: document.getElementById("slideText")
+    };
+
+    function update() {
+      const s = slides[current];
+      els.topicTag.textContent   = s.topic;
+      els.counterTag.textContent = `✨ ${current + 1}/12 · ${s.type}`;
+      els.colorBar.style.background = s.color;
+      els.slideType.textContent  = s.type;
+      els.slideText.textContent  = s.text;
+    }
+
+    function next() {
+      current = (current + 1) % slides.length;
+      update();
+    }
+
+    function prev() {
+      current = (current - 1 + slides.length) % slides.length;
+      update();
+    }
+
+    document.getElementById("btnNext").onclick = next;
+    document.getElementById("btnPrev").onclick = prev;
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft")  prev();
+    });
+
+    update(); // inicial
+  </script>
+</body>
+</html>
